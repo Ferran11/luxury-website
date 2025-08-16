@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luxora — Living the Luxury Lifestyle</title>
+  <meta name="description" content="Luxury lifestyle personal brand — tips, products, travel and mindset." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0c; /* near-black */
+      --card:#111113; /* deep charcoal */
+      --gold:#c7a64b; /* soft gold */
+      --gold-2:#e0c87a; /* lighter gold */
+      --text:#e9e9ec; /* off-white */
+      --muted:#b6b6be; /* muted gray */
+      --accent:#7ad1c0; /* mint accent */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0; background:var(--bg); color:var(--text);
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      line-height:1.6;
+    }
+    a{color:var(--text); text-decoration:none}
+    .container{width:min(1100px,92%); margin-inline:auto}
+    /* Header */
+    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(10px); background:rgba(11,11,12,.55); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.12em}
+    .brand .mark{width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg, var(--gold), var(--gold-2)); display:grid; place-items:center; color:#0e0e0e; font-weight:800}
+    nav ul{display:flex; gap:22px; list-style:none; padding:0; margin:0}
+    nav a{opacity:.9}
+    nav a:hover{opacity:1; color:var(--gold-2)}
+    .btn{display:inline-grid; place-items:center; padding:10px 16px; border-radius:999px; border:1px solid rgba(255,255,255,.12); transition:.2s;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));}
+    .btn:hover{border-color:rgba(255,255,255,.25)}
+    .btn.gold{background:linear-gradient(135deg, var(--gold), var(--gold-2)); color:#111; border:none; font-weight:700}
+    /* Hero */
+    .hero{position:relative; isolation:isolate}
+    .hero::before{
+      content:""; position:absolute; inset:0; z-index:-1;
+      background:
+        radial-gradient(1200px 500px at 80% -10%, rgba(231,203,116,.25), transparent 60%),
+        radial-gradient(800px 400px at -10% 20%, rgba(122,209,192,.18), transparent 60%),
+        url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+      filter:saturate(90%);
+    }
+    .hero .wrap{padding:100px 0 120px; display:grid; grid-template-columns:1.1fr .9fr; gap:36px; align-items:center}
+    .badge{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border:1px solid rgba(255,255,255,.25); border-radius:999px; font-size:12px; opacity:.9; background:rgba(0,0,0,.25)}
+    .hero h1{font-family:'Playfair Display', serif; font-size:clamp(36px,4.6vw,64px); line-height:1.05; margin:12px 0 10px}
+    .hero p{font-size:clamp(15px,1.6vw,18px); color:var(--muted); max-width:60ch}
+    .stats{display:flex; gap:26px; margin-top:26px}
+    .stat{padding:16px 18px; border:1px solid rgba(255,255,255,.12); border-radius:16px; background:rgba(0,0,0,.25)}
+    .stat strong{display:block; font-size:22px; color:var(--gold-2)}
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:22px; overflow:hidden}
+    .card .img{aspect-ratio:4/3; background:url('https://images.unsplash.com/photo-1503891450247-ee5f8ec46dc3?q=80&w=1600&auto=format&fit=crop') center/cover}
+    .card .body{padding:18px}
+    /* Sections */
+    section{padding:80px 0; border-top:1px solid rgba(255,255,255,.06)}
+    h2{font-family:'Playfair Display', serif; font-weight:700; letter-spacing:.02em; font-size:clamp(26px,3.2vw,40px); margin:0 0 6px}
+    .lead{color:var(--muted); margin:0 0 26px}
+    .grid{display:grid; gap:26px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .feature{padding:22px; border:1px solid rgba(255,255,255,.08); border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00));}
+    .feature h3{margin:0 0 6px; font-size:18px}
+    .feature p{margin:0; color:var(--muted)}
+    .gallery{grid-template-columns:repeat(12,1fr)}
+    .gallery .g{border-radius:16px; overflow:hidden; height:240px; background:#222; border:1px solid rgba(255,255,255,.06)}
+    .g img{width:100%; height:100%; object-fit:cover}
+    .g.span-6{grid-column:span 6}
+    .g.span-3{grid-column:span 3}
+    /* CTA */
+    .cta{display:flex; align-items:center; justify-content:space-between; gap:24px; padding:24px; border-radius:20px; background:linear-gradient(135deg, rgba(231,203,116,.25), rgba(122,209,192,.15)); border:1px solid rgba(255,255,255,.12)}
+    /* Footer */
+    footer{padding:40px 0 60px; color:#a9a9b2}
+    footer .links{display:flex; gap:16px; flex-wrap:wrap}
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero .wrap{grid-template-columns:1fr; padding-top:70px}
+      .grid-3{grid-template-columns:1fr}
+      .cta{flex-direction:column; text-align:center}
+      .g.span-6, .g.span-3{grid-column:span 12}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#"><span class="mark">LX</span> LUXORA</a>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experiences">Experiences</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn gold" href="#contact">Book a Consult</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container wrap">
+      <div>
+        <span class="badge">Luxury • Lifestyle • Mindset</span>
+        <h1>Live Deliberately. <span style="color:var(--gold-2)">Look Effortless.</span></h1>
+        <p>Concierge guides to travel, timepieces, interiors and wealth habits. Crafted for ambitious people who want elegance without the noise.</p>
+        <div style="display:flex; gap:12px; margin-top:18px">
+          <a class="btn gold" href="#experiences">Explore Experiences</a>
+          <a class="btn" href="#about">Learn More</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>120k+</strong>Monthly readers</div>
+          <div class="stat"><strong>350+</strong>Private clients</div>
+          <div class="stat"><strong>48</strong>Cities curated</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="img"></div>
+        <div class="body">
+          <strong style="color:var(--gold-2)">This Week’s Feature</strong>
+          <p style="margin:6px 0 0; color:var(--muted)">The silent luxury packing list for a 48‑hour Monaco escape.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2>What We Do</h2>
+      <p class="lead">We help creators and entrepreneurs design a lifestyle that looks and feels premium—without wasting time or money. Start with the right habits, invest in timeless pieces, and curate experiences that matter.</p>
+      <div class="grid grid-3">
+        <div class="feature">
+          <h3>Private Curation</h3>
+          <p>One‑to‑one guidance on wardrobe, watches, interiors and travel that match your goals and budget.</p>
+        </div>
+        <div class="feature">
+          <h3>Content & Community</h3>
+          <p>Weekly playbooks and behind‑the‑scenes for building a minimalist luxury brand online.</p>
+        </div>
+        <div class="feature">
+          <h3>Partnerships</h3>
+          <p>Handpicked brands, member rates and early access experiences across global cities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiences">
+    <div class="container">
+      <h2>Signature Experiences</h2>
+      <p class="lead">Curated weekends and turn‑key itineraries designed for quiet confidence.</p>
+      <div class="grid grid-3">
+        <div class="feature">
+          <h3>City Weekends</h3>
+          <p>72‑hour blueprints for Paris, Dubai, Singapore and more. Hotels, dining, art—no guesswork.</p>
+        </div>
+        <div class="feature">
+          <h3>Collections</h3>
+          <p>Starter lists for watches, leather goods and fragrances that age beautifully and retain value.</p>
+        </div>
+        <div class="feature">
+          <h3>Founder Days</h3>
+          <p>Deep‑work retreats with private chefs, driver and spa—built for creators who need clarity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <h2>Gallery</h2>
+      <p class="lead">A glimpse of the Luxora aesthetic—subtle, architectural, and light‑first.</p>
+      <div class="grid gallery">
+        <div class="g span-6"><img src="https://images.unsplash.com/photo-1537211269287-5a10854b947d?q=80&w=1800&auto=format&fit=crop" alt="Penthouse interior"/></div>
+        <div class="g span-3"><img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1200&auto=format&fit=crop" alt="Watch"/></div>
+        <div class="g span-3"><img src="https://images.unsplash.com/photo-1508905176988-7905fe1d0f51?q=80&w=1200&auto=format&fit=crop" alt="Supercar"/></div>
+        <div class="g span-3"><img src="https://images.unsplash.com/photo-1530348611578-221d9f1a5b3e?q=80&w=1200&auto=format&fit=crop" alt="Tailoring"/></div>
+        <div class="g span-6"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1800&auto=format&fit=crop" alt="Resort"/></div>
+        <div class="g span-3"><img src="https://images.unsplash.com/photo-1551127413-77b8b6b1b8e9?q=80&w=1200&auto=format&fit=crop" alt="Dining"/></div>
+      </div>
+      <div class="cta" style="margin-top:30px">
+        <div>
+          <h3 style="margin:0 0 4px">Join the Private List</h3>
+          <p style="margin:0; color:#d9d9de">Monthly drops with itineraries, gear, and quiet‑luxury playbooks.</p>
+        </div>
+        <form onsubmit="event.preventDefault(); alert('Thanks! We\'ll be in touch.');" style="display:flex; gap:10px; width:100%; max-width:520px">
+          <input required type="email" placeholder="Email address" style="flex:1; padding:12px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.25); background:#0d0d0f; color:var(--text)"/>
+          <button class="btn gold" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <p class="lead">Request a consultation or partnership deck. We reply within 48 hours.</p>
+      <div class="grid grid-3">
+        <div class="feature">
+          <h3>Email</h3>
+          <p><a href="mailto:hello@luxora.example">hello@luxora.example</a></p>
+        </div>
+        <div class="feature">
+          <h3>Instagram</h3>
+          <p><a href="#">@luxora.studio</a></p>
+        </div>
+        <div class="feature">
+          <h3>WhatsApp</h3>
+          <p><a href="#">+000 000 0000</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap">
+      <div class="brand"><span class="mark">LX</span> LUXORA</div>
+      <div class="links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Press</a>
+      </div>
+      <div>© <span id="y"></span> Luxora Studio</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
